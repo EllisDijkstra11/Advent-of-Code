@@ -1,5 +1,6 @@
 import os
 import timeit
+from math import prod
 from collections import defaultdict
 from pathlib import Path
 
@@ -11,10 +12,16 @@ def first(input):
     for id in input:
         IDs[id] += 1
 
-    print(IDs)
+    most_common = [key for key in sorted(IDs, key=IDs.get, reverse=True)][:3]
+    return prod(most_common)
 
 def second(input):
-    pass
+    IDs = defaultdict(int)
+    for id in input:
+        IDs[id] += 1
+
+    most_common = [key for key in sorted(IDs, key=IDs.get, reverse=False)][:3]
+    return prod(most_common)
 
 if __name__ == "__main__":
     path = os.path.dirname(os.path.realpath(__file__))
@@ -22,8 +29,8 @@ if __name__ == "__main__":
     example = Path(path + '/example.txt').read_text()
     input = Path(path + '/input.txt').read_text()
 
-    second_part = False
-    debugging = True
+    second_part = True
+    debugging = False
     low = []
     high = []
     unknown = []
@@ -44,7 +51,7 @@ if __name__ == "__main__":
             print(f"{str('Part ' + part + ' - Too high').ljust(41)}: {min(high)}") if high and not final_answer else False
             print("\n")
 
-    f_example = [None, first(preprocess(example))]
+    f_example = [186276, first(preprocess(example))]
     f_input = [None, None]
     if not debugging:
         start = timeit.default_timer()
@@ -53,7 +60,7 @@ if __name__ == "__main__":
     string_format(part='1', example=f_example, input=f_input, prev_answers=[low, high, unknown])
 
     if second_part:
-        s_example = [None, second(preprocess(example))]
+        s_example = [193050, second(preprocess(example))]
         s_input = [None, None]
         if not debugging:
             start = timeit.default_timer()
